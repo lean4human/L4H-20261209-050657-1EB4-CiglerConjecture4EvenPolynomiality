@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $r\\ge1$, let $C_{r,t}$ be the coefficient of degree $t$ in the $r$th power of the Catalan generating function, with negative indices extended by zero. Equation (1) gives\n\n$$\nC_{r,t}=\\begin{cases}\n\\dfrac{r}{2t+r}\\binom{2t+r}{t},&t\\ge 0,\\\\\n0,&t<0.\n\\end{cases}\n$$",
+      "id": "catalan-power-coefficients",
+      "lean_fragment": "if 0 ≤ t then\n    (r : ℚ) / (2 * (t.toNat : ℚ) + r) * ((2 * t.toNat + r).choose t.toNat : ℚ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_{r,m}(N)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,m}(0)=1.\n$$",
+      "id": "shifted-hankel-determinant",
+      "lean_fragment": "(Matrix.of fun i j : Fin N =>\n    CiglerConjecture4Even.catalanPowerCoeff r ((i : ℤ) + j + m)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 1$, each integer $j$ with $0\\le j<k$, and each integer shift $m$, prove that there is a polynomial $P_{k,m,j}\\in\\mathbb Q[X]$ such that\n\n$$\nP_{k,m,j}(n)=(-1)^{n\\binom{k}{2}}D_{2k,m}(kn+j)\n\\qquad\\text{for all }n\\in\\mathbb Z_{\\ge 0}.\n$$",
+      "id": "even-polynomiality-equation-16",
+      "lean_fragment": "∀ (k j : ℕ) (m : ℤ), 1 ≤ k → j < k →\n    ∃ P : Polynomial ℚ, ∀ n : ℕ,\n      P.eval (n : ℚ) =\n        (-1 : ℚ) ^ (n * k.choose 2) * CiglerConjecture4Even.shiftedHankel (2 * k) m (k * n + j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1aba705d1c82a1cf072b8e25cf1cf4b1fbd072c4",
+  "reading": {
+    "en": {
+      "contribution": "Equation (16) of Conjecture 4 asks whether one polynomial per fixed power, integer shift and residue gives every sign-corrected Hankel determinant in that residue class, starting at n = 0.",
+      "credit": "Johann Cigler posed the general even-power assertion in arXiv:2308.07642v2 (2023). Cigler and Christian Krattenthaler evaluated the shift m = 1 − k, cited in Theorem 2, and Krattenthaler's product cited in (15) gives the k = 1, m ≥ 0 case via D₂,ₘ = D₁,ₘ₊₁. Shane Chern and Wenle Shi, arXiv:2608.27208v1, Theorems 1.1–1.4, record the earlier Cigler–Krattenthaler evaluations and establish further cases at weight c = 2. The verified scopes are every residue at m = 1 − k, 2 − k and 3 − k, and residues j = 0 and j = 1 − m for 2 − k ≤ m ≤ 1.",
+      "motivation": "The residues of determinant orders modulo k organize the Hankel determinants of the even powers of the Catalan generating function.",
+      "statement": "For each integer $k\\ge 1$, each integer $j$ with $0\\le j<k$, and each integer shift $m$, prove that there is a polynomial $P_{k,m,j}\\in\\mathbb Q[X]$ such that\n\n$$\nP_{k,m,j}(n)=(-1)^{n\\binom{k}{2}}D_{2k,m}(kn+j)\n\\qquad\\text{for all }n\\in\\mathbb Z_{\\ge 0}.\n$$",
+      "title": "Cigler’s Conjecture 4 on polynomiality for even Catalan convolution powers"
+    },
+    "zh": {
+      "contribution": "猜想 4 的式 (16) 问，对固定的偶次幂、整数移位和阶数余数类，是否存在一个多项式，从 n = 0 起给出该类所有经符号校正的行列式。",
+      "credit": "Johann Cigler 在 2023 年预印本 arXiv:2308.07642v2 提出偶次幂的一般断言。原文定理 2 引用 Cigler 与 Christian Krattenthaler 对移位 m = 1 − k 的求值。将 D₂,ₘ = D₁,ₘ₊₁ 与式 (15) 所引 Krattenthaler 的乘积公式结合，可得 k = 1、m ≥ 0 的情形。Shane Chern 与 Wenle Shi 在 arXiv:2608.27208v1 的定理 1.1–1.4 重述早期求值并证明进一步的特例。取权重 c = 2 后，可核实的范围是 m = 1 − k、2 − k、3 − k 的全部余数，以及 2 − k ≤ m ≤ 1 时的 j = 0 和 j = 1 − m。",
+      "motivation": "按阶数模 k 的余数分类，可以考察卡塔兰生成函数偶次幂的 Hankel 行列式。",
+      "statement": "对每个整数 $k\\ge 1$、每个满足 $0\\le j<k$ 的整数 $j$ 和每个整数移位 $m$，证明存在多项式 $P_{k,m,j}\\in\\mathbb Q[X]$，使得\n\n$$\nP_{k,m,j}(n)=(-1)^{n\\binom{k}{2}}D_{2k,m}(kn+j)\n\\qquad (n\\in\\mathbb Z_{\\ge 0}).\n$$",
+      "title": "Cigler 猜想 4 的偶次幂部分：卡塔兰卷积幂的 Hankel 行列式多项式性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050657-1EB4-CiglerConjecture4EvenPolynomiality",
+  "review_scope": {
+    "boundary_cases": "At index t = 0 the coefficient is one for positive power. Negative indices yield zero. The conjecture starts at n = 0 as in (3), with the empty determinant at j = 0 and the order-j determinant at j > 0. For k = 1 the sole residue is zero and the sign is one.",
+    "correspondence": {
+      "conclusion": "One polynomial for each k, m and j gives the signed determinant of order kn+j at every natural n. The sign exponent is n times the binomial coefficient k choose 2.",
+      "correspondence": "The two translated statements and the frozen file encode identical ranges and evaluation. Equation (1) makes the determinant values rational. Interpolation at 0 through d for any degree-d polynomial witness over a characteristic-zero extension produces the same polynomial with rational coefficients.",
+      "definitions": "Equation (1) evaluates the degree-t coefficient of the rth power of the Catalan generating function. The paragraph around (2) extends it by zero for negative t and defines the Hankel entries with integral shift m and the order-zero value one.",
+      "hypotheses": "Every integer k ≥ 1, residue 0 ≤ j < k and integer shift m is allowed. Natural k and j with the two explicit inequalities describe exactly these parameter ranges.",
+      "reviewer": "site-review-KCBWIfs8iY7H8n0lhK4d5zqDPyjNVt0CEGcbSMXuHKs",
+      "scope": "The target covers the full even-power assertion in equation (16). Equation (17) asks about odd powers. Conjectures 5–9 ask for particular evaluations, degrees or leading coefficients, and Conjecture 15 asks about a generating function over a restricted shift range.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2, §2, hypotheses of Conjecture 4 on p. 3, equation (16) and the common polynomiality conclusion on p. 4. Equations (1)–(3) on p. 1 give the coefficient, determinant and sequence conventions."
+    },
+    "dependencies": "The Lean target uses Mathlib polynomial evaluation, natural binomial coefficients, and finite matrix determinants. It elaborates directly with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "The power, matrix order, residue, and evaluation index are natural numbers. The shift and the sum of row and column indices with the shift are integers. Coefficients, determinants and polynomial evaluation use exact rational arithmetic.",
+    "nonvacuity": "For k = 2 and m = −1 the n = 1, j = 0 order-two matrix has rows (0,1) and (1,4). Its determinant is −1, so the sign-corrected value is 1. This case activates both the negative-index branch and the sign.",
+    "preparer": "site-publication-1aba705d1c82a1cf072b8e25cf1cf4b1fbd072c4",
+    "reviewer": "site-review-KCBWIfs8iY7H8n0lhK4d5zqDPyjNVt0CEGcbSMXuHKs",
+    "source_sha256": "87519e43f212b00a1390c02a841fc2847faa6734cb4696ae10889640612a4758",
+    "target_digest": "d504431cb6ad6507bc0281117fe186e8bf0e2edda85a557e4aedd67f6a38312c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2308.07642v2, §2, Conjecture 4 on p. 3, even-power equation (16) and polynomiality conclusion on p. 4. 第 2 节第 3 页猜想 4，第 4 页偶次幂式 (16) 及其多项式性结论。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler proposed the arbitrary-shift assertion. Theorem 2, equation (10), credits Cigler and Christian Krattenthaler (2011), Corollary 15, for the shift m=1−k. At k=1 and m≥0, equations (15) and (29) give the Catalan determinant product, with (15) citing Krattenthaler's Advanced determinant calculus: a complement, (5.67), after using D_{2,m}(N)=D_{1,m+1}(N). Chern and Shi (2026), Theorems 1.2–1.4 at c=2, record the earlier evaluations for all residues at m=2−k and establish all residues at m=3−k, and the residues j=0 and j=1−m for 2−k≤m≤1.",
+    "revision": "1aba705d1c82a1cf072b8e25cf1cf4b1fbd072c4",
+    "sha256": "87519e43f212b00a1390c02a841fc2847faa6734cb4696ae10889640612a4758"
+  },
+  "source_digest": "87519e43f212b00a1390c02a841fc2847faa6734cb4696ae10889640612a4758",
+  "sources": {
+    "README.md": {
+      "sha256": "87519e43f212b00a1390c02a841fc2847faa6734cb4696ae10889640612a4758"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The coefficient of degree `t` in the `r`th Catalan power, extended by zero. -/\ndef CiglerConjecture4Even.catalanPowerCoeff (r : ℕ) (t : ℤ) : ℚ :=\n  if 0 ≤ t then\n    (r : ℚ) / (2 * (t.toNat : ℚ) + r) * ((2 * t.toNat + r).choose t.toNat : ℚ)\n  else 0\n\n/-- The Hankel determinant of order `N` with integer shift `m`. -/\ndef CiglerConjecture4Even.shiftedHankel (r : ℕ) (m : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N =>\n    CiglerConjecture4Even.catalanPowerCoeff r ((i : ℤ) + j + m)).det\n\n/-- Cigler's Conjecture 4 for even Catalan convolution powers, equation (16). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k j : ℕ) (m : ℤ), 1 ≤ k → j < k →\n    ∃ P : Polynomial ℚ, ∀ n : ℕ,\n      P.eval (n : ℚ) =\n        (-1 : ℚ) ^ (n * k.choose 2) * CiglerConjecture4Even.shiftedHankel (2 * k) m (k * n + j)\n",
+    "state": "preparing",
+    "target_digest": "d504431cb6ad6507bc0281117fe186e8bf0e2edda85a557e4aedd67f6a38312c"
+  },
+  "target_id": "proposition"
+}

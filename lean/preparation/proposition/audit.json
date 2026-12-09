@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t = 0 the formula gives one. The negative branch is handled before the conversion of t to a natural number.",
+      "clause": "catalan-power-coefficients",
+      "conclusion": "The values are precisely the coefficients in equation (1) with zero at all negative indices.",
+      "definitions": "For t ≥ 0 the coefficient multiplies the rational factor r/(2t+r) by the exact natural binomial coefficient (2t+r) choose t.",
+      "dependencies": "Natural-number binomial coefficients are embedded into the rational field for division and multiplication.",
+      "hypotheses": "The target instantiates r = 2k with k ≥ 1, so it always uses positive r and the denominator in the nonnegative branch is positive.",
+      "nonvacuity": "For power four the coefficients at t = −1, 0 and 1 are 0, 1 and 4.",
+      "quantifiers": "The coefficient accepts a natural power r and an arbitrary integer index t.",
+      "scope_and_credit": "Johann Cigler states the Catalan power coefficients and extension on p. 1, in (1) and the paragraph introducing (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is empty, so Mathlib's Matrix.det_fin_zero gives the value one for every shift.",
+      "clause": "shifted-hankel-determinant",
+      "conclusion": "The determinant of the resulting finite rational matrix is Cigler's D with the same exponent, shift and order.",
+      "definitions": "The matrix entry at row i and column j uses the coefficient with signed index i+j+m, exactly as in (2).",
+      "dependencies": "Matrix.of and Matrix.det give the square matrix and its determinant over ℚ. The coefficient definition supplies the negative-index convention.",
+      "hypotheses": "The matrix order is a natural number and the shift is signed before forming any coefficient.",
+      "nonvacuity": "For convolution power four, shift −1 and order two, the entries are 0, 1, 1 and 4, giving determinant −1.",
+      "quantifiers": "For any nonnegative order N both axes range over Fin N, and the shift is any integer.",
+      "scope_and_credit": "Cigler defines the shifted matrix and its order-zero value on p. 1, in equation (2) and its accompanying text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sign equals one, and the value is D₂ₖ,ₘ(j). In particular j = 0 gives one, while a nonzero residue may have the zero polynomial. The sole residue at k = 1 is zero.",
+      "clause": "even-polynomiality-equation-16",
+      "conclusion": "For every natural n the rational evaluation equals the signed determinant. A polynomial over a characteristic-zero extension with these rational values has rational coefficients by interpolation.",
+      "definitions": "The even power is 2k, the determinant order is kn+j, and the rational sign uses exponent n times k choose 2.",
+      "dependencies": "The conclusion uses the frozen coefficient and determinant definitions, exact rational powers, Nat.choose, and Polynomial.eval.",
+      "hypotheses": "The two explicit inequalities give exactly the restrictions from p. 3. There is no restriction on the sign or size of m.",
+      "nonvacuity": "At k = 2, m = −1, n = 1 and j = 0 the sign is −1 and the determinant is −1, giving a sampled polynomial value of one.",
+      "quantifiers": "Every k ≥ 1, 0 ≤ j < k and integer m has one polynomial for the whole sequence indexed by n ≥ 0.",
+      "scope_and_credit": "Johann Cigler proposed this full even-power statement. Cigler–Krattenthaler and Chern–Shi supply the restricted evaluations recorded in the bilingual credit. Equation (17) addresses a separate family with odd exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49dbb4a34825d501f1e96bcd989e5b3f733011f3f2959580f388c451b95c865b",
+  "repository": "lean4human/L4H-20261209-050657-1EB4-CiglerConjecture4EvenPolynomiality",
+  "reviewer_operation": "site-review-KCBWIfs8iY7H8n0lhK4d5zqDPyjNVt0CEGcbSMXuHKs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published bilingual statements and the frozen README identify the even case of Johann Cigler's Conjecture 4. The hypotheses on p. 3 apply to (16) on p. 4, and the closing polynomiality phrase applies to both (16) and (17). The even-case target includes every permitted power parameter, residue and integer shift, and follows the sequence from order zero under (2) and (3). Equation (1) and the adjacent extension convention determine all matrix entries. The existential polynomial follows the fixed parameters and precedes the universally quantified evaluation index. Rational interpolation preserves the full assertion over the usual characteristic-zero coefficient fields. The original preprint gives special cases but leaves the general even assertion as a conjecture.",
+  "source_digest": "87519e43f212b00a1390c02a841fc2847faa6734cb4696ae10889640612a4758",
+  "target_id": "proposition"
+}
